@@ -29,7 +29,7 @@ python -m review_agent demo --case prompt_injection_in_content
 ```mermaid
 sequenceDiagram
     participant U as User
-    participant S as Store (SQLite)
+    participant S as "Store (SQLite)"
     participant R as Runner
     participant M as Model
     U->>S: create_run(request_key, goal, items)  — snapshot frozen
