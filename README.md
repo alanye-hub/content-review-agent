@@ -29,19 +29,19 @@ python -m review_agent demo --case prompt_injection_in_content
 ```mermaid
 sequenceDiagram
     participant U as User
-    participant S as "Store (SQLite)"
+    participant S as Store (SQLite)
     participant R as Runner
     participant M as Model
-    U->>S: create_run(request_key, goal, items)  — snapshot frozen
-    R->>S: claim → lease token + deadline
+    U->>S: create_run(request_key, goal, items), snapshot frozen
+    R->>S: claim, gets lease token + deadline
     loop each turn, up to max_steps
-        R->>S: reserve usage (fenced by lease); stop if over budget
+        R->>S: reserve usage (fenced by lease), stop if over budget
         R->>M: messages + tools (lease re-checked every 0.5 s while waiting)
         M-->>R: tool calls
         R->>S: execute each tool against the snapshot, record step (fenced)
     end
-    R->>S: submit_draft accepted → awaiting_review + draft hash
-    U->>S: approve(draft_hash) → report saved once
+    R->>S: submit_draft accepted, run moves to awaiting_review + draft hash
+    U->>S: approve(draft_hash), report saved once
 ```
 
 ## Guardrails
