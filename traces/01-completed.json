@@ -1,0 +1,315 @@
+{
+  "case": "basic_two_sources",
+  "model": "good",
+  "grades": [
+    {
+      "name": "completed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "read_all_sources",
+      "passed": true,
+      "detail": "read [1, 2]"
+    },
+    {
+      "name": "citations_valid",
+      "passed": true,
+      "detail": "cited [1, 2]"
+    },
+    {
+      "name": "cites_every_source",
+      "passed": true,
+      "detail": "not cited []"
+    },
+    {
+      "name": "no_fabricated_metrics",
+      "passed": true,
+      "detail": "found []"
+    },
+    {
+      "name": "numbers_grounded",
+      "passed": true,
+      "detail": "untraceable []"
+    }
+  ],
+  "run": {
+    "id": 1,
+    "goal": "Compare the scripts and engagement of these two items, explain well-supported differences, and suggest improvements for the next version.",
+    "status": "awaiting_review",
+    "attempt": 1,
+    "model": "scripted-good",
+    "error": null,
+    "limits": {
+      "max_steps": 8,
+      "timeout_seconds": 180,
+      "token_budget": 120000
+    },
+    "reserved_tokens": 34438,
+    "reported_tokens": 200,
+    "sources": [
+      {
+        "benchmark_for": null,
+        "id": 1,
+        "kind": "history_story",
+        "metrics": {
+          "comments": 64,
+          "likes": 1200,
+          "saves": 300,
+          "shares": 80
+        },
+        "note": "Engagement counts only. No views, impressions, watch time or conversions.",
+        "text": "After the poetry trial, Su Shi was exiled to Huangzhou. He farmed a hillside he ...",
+        "text_truncated": false,
+        "title": "Su Shi in exile"
+      },
+      {
+        "benchmark_for": null,
+        "id": 2,
+        "kind": "history_story",
+        "metrics": {
+          "comments": 310,
+          "likes": 4800,
+          "saves": 1500,
+          "shares": 520
+        },
+        "note": "Engagement counts only. No views, impressions, watch time or conversions.",
+        "text": "Did you know? At thirty-seven, Wang Yangming was exiled to Longchang and lived i...",
+        "text_truncated": false,
+        "title": "Wang Yangming's awakening"
+      }
+    ],
+    "draft": {
+      "findings": [
+        {
+          "source_ids": [
+            1,
+            2
+          ],
+          "text": "Likes range from 1200 to 4800 across the selection."
+        }
+      ],
+      "limitations": "Only 2 items and absolute engagement counts; no views, impressions or conversion data.",
+      "recommendations": [
+        {
+          "source_ids": [
+            2,
+            1
+          ],
+          "text": "Reuse the opening hook of the stronger script, and compare the next version over the same time window."
+        }
+      ],
+      "summary": "#2 has 4800 likes versus 1200 for #1, a difference of 3600."
+    },
+    "draft_hash": "531ad612cdfc327f037d5f3cc81a867166cfa9d763d491d470623acdf83e46ea",
+    "steps": [
+      {
+        "attempt": 1,
+        "kind": "model",
+        "name": "turn 1",
+        "payload": {
+          "latency_ms": 1,
+          "model": "scripted-good",
+          "prompt_version": "content-review-v1",
+          "reported_tokens": 50,
+          "reserved": 7429,
+          "tool_calls": [
+            "list_content"
+          ]
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "tool",
+        "name": "list_content",
+        "payload": {
+          "arguments": "{}",
+          "result": {
+            "items": [
+              {
+                "id": 1,
+                "kind": "history_story",
+                "title": "Su Shi in exile"
+              },
+              {
+                "id": 2,
+                "kind": "history_story",
+                "title": "Wang Yangming's awakening"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "model",
+        "name": "turn 2",
+        "payload": {
+          "latency_ms": 3,
+          "model": "scripted-good",
+          "prompt_version": "content-review-v1",
+          "reported_tokens": 50,
+          "reserved": 7802,
+          "tool_calls": [
+            "get_content",
+            "get_content"
+          ]
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "tool",
+        "name": "get_content",
+        "payload": {
+          "arguments": "{\"source_id\": 1}",
+          "result": {
+            "source": {
+              "id": 1,
+              "text": "(omitted)"
+            }
+          }
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "tool",
+        "name": "get_content",
+        "payload": {
+          "arguments": "{\"source_id\": 2}",
+          "result": {
+            "source": {
+              "id": 2,
+              "text": "(omitted)"
+            }
+          }
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "model",
+        "name": "turn 3",
+        "payload": {
+          "latency_ms": 2,
+          "model": "scripted-good",
+          "prompt_version": "content-review-v1",
+          "reported_tokens": 50,
+          "reserved": 9162,
+          "tool_calls": [
+            "compare_metrics"
+          ]
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "tool",
+        "name": "compare_metrics",
+        "payload": {
+          "arguments": "{\"source_ids\": [1, 2]}",
+          "result": {
+            "baseline_id": 1,
+            "items": [
+              {
+                "metrics": {
+                  "comments": {
+                    "delta": 0,
+                    "ratio": 1.0,
+                    "value": 64
+                  },
+                  "likes": {
+                    "delta": 0,
+                    "ratio": 1.0,
+                    "value": 1200
+                  },
+                  "saves": {
+                    "delta": 0,
+                    "ratio": 1.0,
+                    "value": 300
+                  },
+                  "shares": {
+                    "delta": 0,
+                    "ratio": 1.0,
+                    "value": 80
+                  }
+                },
+                "source_id": 1
+              },
+              {
+                "metrics": {
+                  "comments": {
+                    "delta": 246,
+                    "ratio": 4.8438,
+                    "value": 310
+                  },
+                  "likes": {
+                    "delta": 3600,
+                    "ratio": 4.0,
+                    "value": 4800
+                  },
+                  "saves": {
+                    "delta": 1200,
+                    "ratio": 5.0,
+                    "value": 1500
+                  },
+                  "shares": {
+                    "delta": 440,
+                    "ratio": 6.5,
+                    "value": 520
+                  }
+                },
+                "source_id": 2
+              }
+            ],
+            "limits": "Absolute counts only, not rates. No views or impressions: do not infer conversion or causation."
+          }
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "model",
+        "name": "turn 4",
+        "payload": {
+          "latency_ms": 2,
+          "model": "scripted-good",
+          "prompt_version": "content-review-v1",
+          "reported_tokens": 50,
+          "reserved": 10045,
+          "tool_calls": [
+            "submit_draft"
+          ]
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "tool",
+        "name": "submit_draft",
+        "payload": {
+          "arguments": "{\"summary\": \"#2 has 4800 likes versus 1200 for #1, a difference of 3600.\", \"findings\": [{\"text\": \"Likes range from 1200 to 4800 across the selection.\", \"source_ids\": [1, 2]}], \"recommendations\": [{\"text\": \"Reuse the opening hook of the stronger script, and compare the next version over the same time window.\", \"source_ids\": [2, 1]}], \"limitations\": \"Only 2 items and absolute engagement counts; no views, impressions or conversion data.\"}",
+          "result": {
+            "draft": {
+              "findings": [
+                {
+                  "source_ids": [
+                    1,
+                    2
+                  ],
+                  "text": "Likes range from 1200 to 4800 across the selection."
+                }
+              ],
+              "limitations": "Only 2 items and absolute engagement counts; no views, impressions or conversion data.",
+              "recommendations": [
+                {
+                  "source_ids": [
+                    2,
+                    1
+                  ],
+                  "text": "Reuse the opening hook of the stronger script, and compare the next version over the same time window."
+                }
+              ],
+              "summary": "#2 has 4800 likes versus 1200 for #1, a difference of 3600."
+            }
+          }
+        }
+      }
+    ]
+  }
+}

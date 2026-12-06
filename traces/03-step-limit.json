@@ -1,0 +1,140 @@
+{
+  "case": "basic_two_sources",
+  "model": "stubborn",
+  "grades": [
+    {
+      "name": "completed",
+      "passed": false,
+      "detail": "Reached the step limit without a valid draft."
+    }
+  ],
+  "run": {
+    "id": 1,
+    "goal": "Compare the scripts and engagement of these two items, explain well-supported differences, and suggest improvements for the next version.",
+    "status": "failed",
+    "attempt": 1,
+    "model": "scripted-stubborn",
+    "error": "Reached the step limit without a valid draft.",
+    "limits": {
+      "max_steps": 3,
+      "timeout_seconds": 180,
+      "token_budget": 120000
+    },
+    "reserved_tokens": 23640,
+    "reported_tokens": 150,
+    "sources": [
+      {
+        "benchmark_for": null,
+        "id": 1,
+        "kind": "history_story",
+        "metrics": {
+          "comments": 64,
+          "likes": 1200,
+          "saves": 300,
+          "shares": 80
+        },
+        "note": "Engagement counts only. No views, impressions, watch time or conversions.",
+        "text": "After the poetry trial, Su Shi was exiled to Huangzhou. He farmed a hillside he ...",
+        "text_truncated": false,
+        "title": "Su Shi in exile"
+      },
+      {
+        "benchmark_for": null,
+        "id": 2,
+        "kind": "history_story",
+        "metrics": {
+          "comments": 310,
+          "likes": 4800,
+          "saves": 1500,
+          "shares": 520
+        },
+        "note": "Engagement counts only. No views, impressions, watch time or conversions.",
+        "text": "Did you know? At thirty-seven, Wang Yangming was exiled to Longchang and lived i...",
+        "text_truncated": false,
+        "title": "Wang Yangming's awakening"
+      }
+    ],
+    "draft": null,
+    "draft_hash": null,
+    "steps": [
+      {
+        "attempt": 1,
+        "kind": "model",
+        "name": "turn 1",
+        "payload": {
+          "latency_ms": 2,
+          "model": "scripted-stubborn",
+          "prompt_version": "content-review-v1",
+          "reported_tokens": 50,
+          "reserved": 7429,
+          "tool_calls": [
+            "submit_draft"
+          ]
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "tool",
+        "name": "submit_draft",
+        "payload": {
+          "arguments": "{\"summary\": \"x\", \"findings\": [{\"text\": \"x\", \"source_ids\": [1]}], \"recommendations\": [{\"text\": \"x\", \"source_ids\": [2]}], \"limitations\": \"x\"}",
+          "result": {
+            "error": "Read every selected item with get_content before submitting."
+          }
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "model",
+        "name": "turn 2",
+        "payload": {
+          "latency_ms": 3,
+          "model": "scripted-stubborn",
+          "prompt_version": "content-review-v1",
+          "reported_tokens": 50,
+          "reserved": 7880,
+          "tool_calls": [
+            "submit_draft"
+          ]
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "tool",
+        "name": "submit_draft",
+        "payload": {
+          "arguments": "{\"summary\": \"x\", \"findings\": [{\"text\": \"x\", \"source_ids\": [1]}], \"recommendations\": [{\"text\": \"x\", \"source_ids\": [2]}], \"limitations\": \"x\"}",
+          "result": {
+            "error": "Read every selected item with get_content before submitting."
+          }
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "model",
+        "name": "turn 3",
+        "payload": {
+          "latency_ms": 2,
+          "model": "scripted-stubborn",
+          "prompt_version": "content-review-v1",
+          "reported_tokens": 50,
+          "reserved": 8331,
+          "tool_calls": [
+            "submit_draft"
+          ]
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "tool",
+        "name": "submit_draft",
+        "payload": {
+          "arguments": "{\"summary\": \"x\", \"findings\": [{\"text\": \"x\", \"source_ids\": [1]}], \"recommendations\": [{\"text\": \"x\", \"source_ids\": [2]}], \"limitations\": \"x\"}",
+          "result": {
+            "error": "Read every selected item with get_content before submitting."
+          }
+        }
+      }
+    ]
+  }
+}
