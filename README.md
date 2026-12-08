@@ -1,5 +1,7 @@
 # content-review-agent
 
+English | [简体中文](README.zh-CN.md)
+
 [![CI](https://github.com/alanye-hub/content-review-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/alanye-hub/content-review-agent/actions/workflows/ci.yml)
 
 A tool-calling agent that reviews short-video scripts and their engagement numbers, then proposes improvements. The model chooses which tools to call; code enforces every limit. The agent can only read what the user selected, can't run forever or overspend, can't invent metrics without being caught by the evals, and nothing is saved until a human approves the exact draft they reviewed.
